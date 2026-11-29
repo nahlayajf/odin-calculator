@@ -7,23 +7,26 @@ function round(num) {
     return Math.round(num * 1000) / 1000;
 }
 function addition(number1, number2) {
-
+    if (num1 === "Error") return;
     let num = number1 + number2;
     return round(num);
 }
 
 function subtract(number1, number2) {
+    if (num1 === "Error") return;
     let num = number1 - number2;
     return round(num);
 }
 
 function multiply(number1, number2) {
+    if (num1 === "Error") return;
     let num = number1 * number2;
     return round(num);
 
 }
 
 function divide(number1, number2) {
+    if (num1 === "Error") return;
     if (number2 === 0) return "Error"
     let num = number1 / number2
     return round(num);
