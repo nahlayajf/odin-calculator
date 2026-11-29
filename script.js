@@ -7,6 +7,7 @@ function round(num) {
     return Math.round(num * 1000) / 1000;
 }
 function addition(number1, number2) {
+
     let num = number1 + number2;
     return round(num);
 }
@@ -113,17 +114,42 @@ function selectOperator() {
 
 function updateDisplay(selection) {
     document.querySelector(".display").textContent = selection
-
-    const clear = document.querySelector("#clear")
-    clear.addEventListener("click", () => {
-        document.querySelector(".display").textContent = "";
-        num1 = "";
-        num2 = "";
-        operator = "";
-
-    });
-
 }
+
+const clear = document.querySelector("#clear")
+clear.addEventListener("click", () => {
+    document.querySelector(".display").textContent = "";
+    num1 = "";
+    num2 = "";
+    operator = "";
+
+});
+
+const backspace = document.querySelector("#backspace")
+backspace.addEventListener("click", () => {
+
+    if (document.querySelector(".display").textContent === "Error") {
+        return;
+    }
+    else if (!operator) {
+        num1 = String(num1)
+        num1 = num1.slice(0, -1)
+        updateDisplay(num1)
+
+    }
+    else {
+        num2 = String(num2)
+        num2 = num2.slice(0, -1)
+        updateDisplay(num2)
+
+    }
+
+
+
+
+
+})
+
 
 function calculateTotal() {
     const equalSign = document.querySelector("#total")
