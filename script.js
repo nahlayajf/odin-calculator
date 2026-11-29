@@ -147,10 +147,6 @@ backspace.addEventListener("click", () => {
 
     }
 
-
-
-
-
 })
 
 
